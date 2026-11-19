@@ -1,0 +1,32 @@
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Secrets and local environment
+.env
+*.pem
+id_rsa
+id_rsa.pub
+
+# Virtual machine disks and installer images (too large for git)
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.iso
+*.ova
+*.ovf
+*.qcow2
+
+# Packet captures
+*.pcap
+*.pcapng
+
+# Scratch extracts
+_slides_extract.txt
