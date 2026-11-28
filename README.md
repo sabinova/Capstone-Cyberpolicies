@@ -31,9 +31,11 @@ Risk ratings decide which policies and alerts come first. The lab is frozen (a t
 
 ```
 docs/company-profile.md    fictional firm (freeze this first)
+docs/tutoring_lab_db.sql   staff, devices, systems, and access (MySQL)
+docs/soc-lab-plan.md       step-by-step SOC lab build and the three scenarios
 ```
 
-The staff and access database will be added later as a SQL file. Policies, lab notes, and the network diagram get their own files when that work starts.
+Policies and the evidence log get their own files when that work starts.
 
 Virtual machine disks and installer images stay off GitHub. See `.gitignore`.
 

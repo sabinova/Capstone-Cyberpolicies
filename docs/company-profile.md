@@ -66,7 +66,7 @@ Pick one stack and keep it. Policies that say “Microsoft 365 or Google” are 
 
 **Lab stack (separate from the business above):**
 
-The SOC lab is a demonstration on an isolated virtual network. It is not the center’s real Microsoft 365 tenant. Tools: VirtualBox, pfSense, Wazuh (free, open source), and the EICAR test file. No live malware. Addresses and host names are in `docs/lab-network.md`.
+The SOC lab is a demonstration on an isolated virtual network. It is not the center’s real Microsoft 365 tenant. Tools: VirtualBox, pfSense, Wazuh (free, open source), and the EICAR test file. No live malware. Addresses, host names, and build steps are in `docs/soc-lab-plan.md`.
 
 ## Habits the program has to change
 
