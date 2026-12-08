@@ -1,6 +1,13 @@
-# Presentation 2 — what to change
+# Presentation 2 — updated files
 
-The draft in `docs/teammate-drafts/presentation-2-draft.pdf` is the right story. Six slides still describe a lab that has not been run. Replace those parts. Do not rebuild the risk, architecture, or policy slides.
+The teammate draft is still in `docs/teammate-drafts/`. The finished files are:
+
+- `docs/Presentation_2_Updated.pptx` — 16 slides, with the measured rules, the 15-minute results, and the three alert screenshots.
+- `docs/BrightPath_Research_Paper.docx` — the research paper with the four policies, section 6 filled from the lab, and section 7 residual risk.
+
+Copies are also on the Desktop in `Capstone Project Cyber`. The original PowerPoint source was not on this PC, only the PDF, so the new deck is a clean rebuild of the same story rather than an edit inside the teammate’s designed file.
+
+The notes below are what changed from that draft.
 
 Speaker for the lab slides: Sabina.
 

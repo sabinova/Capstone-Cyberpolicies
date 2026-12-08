@@ -37,7 +37,9 @@ docs/soc-evidence-log.md      recorded times for the three tests
 docs/risk-assessment.md       findings mapped to CIS Controls IG1
 docs/ir-playbook.md           Detect, Contain, Eradicate, Recover, Review
 docs/final-report.md          the chain above, mapped to NIST CSF 2.0
-docs/slide-updates.md         exact text to replace on Presentation 2
+docs/slide-updates.md         notes on what changed from the draft slides
+docs/Presentation_2_Updated.pptx
+docs/BrightPath_Research_Paper.docx
 docs/policies/                acceptable use, access control, data handling, incident response
 docs/evidence/                lab screenshots for the three tests
 docs/teammate-drafts/         research paper, blueprint, and Presentation 2 draft
