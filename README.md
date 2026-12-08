@@ -6,7 +6,7 @@ The program is “good enough” for a firm this size. It is not an enterprise s
 
 **Team:** Daniela · Deandra · Sabina · Zainab
 
-**Status:** Draft. The company profile is a working assumption until the team freezes it.
+**Status:** Lab tests recorded on December 7, 2026. Screenshots are in `docs/evidence/`. The research paper and Presentation 2 draft still need the lab results pasted in. The exact slide replacements are in `docs/slide-updates.md`.
 
 ## What we are building
 
@@ -30,12 +30,18 @@ Risk ratings decide which policies and alerts come first. The lab is frozen (a t
 ## Repository layout
 
 ```
-docs/company-profile.md    fictional firm (freeze this first)
-docs/tutoring_lab_db.sql   staff, devices, systems, and access (MySQL)
-docs/soc-lab-plan.md       step-by-step SOC lab build and the three scenarios
+docs/company-profile.md       fictional firm, frozen December 7, 2026
+docs/tutoring_lab_db.sql      staff, devices, systems, and access (MySQL)
+docs/soc-lab-plan.md          step-by-step SOC lab build and the three scenarios
+docs/soc-evidence-log.md      recorded times for the three tests
+docs/risk-assessment.md       findings mapped to CIS Controls IG1
+docs/ir-playbook.md           Detect, Contain, Eradicate, Recover, Review
+docs/final-report.md          the chain above, mapped to NIST CSF 2.0
+docs/slide-updates.md         exact text to replace on Presentation 2
+docs/policies/                acceptable use, access control, data handling, incident response
+docs/evidence/                lab screenshots for the three tests
+docs/teammate-drafts/         research paper, blueprint, and Presentation 2 draft
 ```
-
-Policies and the evidence log get their own files when that work starts.
 
 Virtual machine disks and installer images stay off GitHub. See `.gitignore`.
 

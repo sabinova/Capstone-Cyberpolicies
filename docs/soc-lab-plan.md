@@ -732,7 +732,7 @@ The work is about 20–25 hours. With the presentation next week, the lab owner 
 
 Decided: the presentation is next week, the lab runs on Sabina’s laptop after deleting Labtainer (with an external drive if it is an SSD), and the brute-force target is `ebrooks`.
 
-Still open:
+Decided on December 7, 2026:
 
-1. **Roster:** `docs/company-profile.md` still lists an operations lead, a site supervisor, and a bookkeeper. The database has an IT administrator, three lead tutors, and seven tutors. Use the database roster when the profile is frozen.
-2. **Wazuh active response:** include the automatic-blocking comparison in scenario 1, or skip it. Skip it if the schedule slips.
+1. **Roster:** `docs/company-profile.md` is frozen from `docs/tutoring_lab_db.sql`. The old operations-lead roster is retired.
+2. **Wazuh active response:** skipped. Scenario 1 was contained by locking the account.

@@ -1,96 +1,84 @@
-# Company profile (working draft)
+# Company profile
 
-**Status:** Not frozen. Items in brackets are decisions the team still has to make. Everything else is taken from the capstone presentation or proposed so the policies have something specific to attach to.
+**Status:** Frozen on December 7, 2026. The roster, systems, and access findings come from `docs/tutoring_lab_db.sql`. Later policies cite this file.
 
-**Working name:** BrightPath Tutoring
-**Replace with:** [final fictional name]
-**One-line description:** A single-site tutoring center with 13 people, cloud email, shared files, and records about students, parents, and staff.
+**Name:** BrightPath Tutoring
+**One-line description:** A single-site tutoring center in New York with 13 people, cloud email, shared files, and records about students and staff.
 
-This company is fictional. The project uses no real student, parent, or payment data.
+This company is fictional. The project uses no real student, parent, or payment data. Phone numbers are 212-555-01xx. Email addresses use `brightpath-tutoring.example`.
 
 ## Why this firm
 
-Small businesses use the same kind of internet services as large ones: cloud email, shared files, and customer records. Most of them have no security staff and no one watching the logs. Verizon’s 2025 Data Breach Investigations Report found ransomware in 88% of breaches at small and medium businesses, compared with 39% at large organizations. Smaller firms are also less likely to have backups they can actually restore.
+Small businesses use the same kind of internet services as large ones: cloud email, shared files, and customer records. Most of them have no security staff and no one watching the logs. Verizon’s 2025 Data Breach Investigations Report found ransomware in 88% of breaches at small and medium businesses, compared with 39% at large organizations.
 
-The capstone question is: what does a usable cybersecurity program look like for a 13-person firm that cannot hire a SOC?
+The capstone question is: what does a usable cybersecurity program look like for a 13-person firm that cannot hire a security operations center?
 
 ## Who they are
 
-BrightPath is a local after-school and weekend tutoring center. It has one site, a limited IT budget, and no dedicated IT or security hire. The director and the operations lead share whatever technology work gets done. There is no security operations center.
+BrightPath is a local after-school and weekend tutoring center. It has one site. Kevin Osei is the only IT administrator. There is no security hire and no security operations center.
 
-**Proposed headcount (13).** Confirm or edit before the profile is frozen.
+The database is the roster. It replaces the earlier draft that listed an operations lead, a site supervisor, and a bookkeeper.
 
-| Role | Count | What they need to open |
-|------|------:|------------------------|
-| Director | 1 | Email, shared files, booking admin, staff records |
-| Operations lead | 1 | Schedules, parent accounts, billing status |
-| Front desk | 1 | Check-in, contact details, daily schedule |
-| Site supervisor | 1 | Tutor oversight and student progress for the site |
-| Tutors | 8 | Only the students assigned to them, plus session notes |
-| Bookkeeper (part-time) | 1 | Invoices and payment status, not full student files |
+| Employee | Role | Access | Account | MFA |
+|----------|------|--------|---------|-----|
+| Maria Alvarez | Lab Director | Admin | Active | On |
+| Kevin Osei | IT and systems administrator | Admin | Active | On |
+| Priya Nair | Front desk coordinator | Staff | Active | On |
+| Daniel Kim | Lead math tutor | Staff | Active | On |
+| Aisha Bello | Lead STEM and CS tutor | Staff | Active | On |
+| Thomas Reyes | Writing center lead | Staff | Active | On |
+| Sofia Chen | Math tutor | Tutor | Active | On |
+| Marcus Johnson | Math tutor | Tutor | Active | Off |
+| Lena Petrova | Statistics tutor | Tutor | Active | On |
+| Omar Haddad | CS tutor | Tutor | Active | On |
+| Grace Mensah | Science tutor | Tutor | Active | On |
+| Ethan Brooks | Writing tutor | Tutor | Suspended | Off |
+| Nadia Rahman | ESL and writing tutor | Tutor | Active | On |
 
-Tutors are a mix of part-time staff. Several people may use a personal laptop as well as a center computer. That matters for the acceptable use and access control policies.
+Everyone reports to Maria except the tutors, who report to their lead. Kevin reports to Maria. Kevin is the only day-to-day administrator of email, files, the website, and the security logs. Maria keeps a sealed break-glass administrator password offline.
 
-**Proposed scale, so the risk write-up has a size:** about 180 active students, mostly minors, with a parent or guardian as the paying contact. Treat this number as an assumption until the team agrees.
+**Hours, from the database schedule.** Staff cover about 8:00 to 20:00 on weekdays. Saturday hours are 10:00 to 14:00. Saturday contacts are Priya Nair, Marcus Johnson, and Grace Mensah. Kevin is not on the Saturday roster, so a weekend incident starts with Priya calling Kevin, then Maria.
 
-**City and hours:** [city] · [days and hours]. One physical site. No second campus, no franchise.
+**Scale.** The database has no student table. The risk write-up uses a planning assumption of about 180 active students, mostly minors, with a parent or guardian as the paying contact.
 
 ## What is at stake
 
-The center holds personal data, financial-adjacent records, and information about minors.
+| System | Classification | What it holds |
+|--------|----------------|---------------|
+| Cloud email (Microsoft 365) | Internal | Staff email and calendars |
+| Shared files | Internal | Lesson plans, worksheets, policies |
+| Student records | Restricted | Contact details, session notes, progress |
+| Scheduling and booking | Confidential | Bookings and tutor availability |
+| Billing and payroll | Restricted | Invoices, payment status, payroll |
+| Security logging | Restricted | Alerts from the monitoring lab |
+| Public website | Public | Marketing pages |
 
-| Data | Examples | Who should see it |
-|------|----------|-------------------|
-| Student profiles | Name, grade, subjects, learning notes | Director, supervisor, assigned tutor |
-| Parent and guardian records | Name, phone, email, pickup permissions | Front desk, operations, director |
-| Schedules | Who meets whom, and when | Front desk, assigned tutor, operations |
-| Payment records | Invoices, amount due, paid or unpaid | Bookkeeper, operations, director |
-| Staff records | Contact info, role, pay-related files | Director and bookkeeper only |
+Card numbers are not stored. Cards are taken by a vendor checkout. The center keeps the invoice and whether it was paid. This project does not attempt PCI or HIPAA compliance. Physical security of the building is out of scope.
 
-Card numbers, bank account numbers, and government ID numbers are **not** stored on center systems. Cards are taken by a payment vendor. The center keeps the invoice and the payment status. This project does not attempt PCI or HIPAA compliance. Physical security of the building is also out of scope.
+## Systems
 
-A website and a booking tool are part of the business. The October 2026 PHP advisories are a useful illustration: a 13-person firm is unlikely to read vulnerability alerts, and its booking site may be PHP run by a vendor. The matching control is an asset inventory, a “patch it or ask the vendor” rule, and one trusted alert source. It is not a custom web-application project.
-
-## Systems the policies will name
-
-Pick one stack and keep it. Policies that say “Microsoft 365 or Google” are harder to grade and harder to follow.
-
-**Proposed production stack (the fictional business):**
+**Production, the fictional business.**
 
 - Email and identity: Microsoft 365. One account per person. No shared logins.
-- Shared files: OneDrive and one SharePoint document library, not a personal USB drive and not a public link by default.
-- Scheduling and student records: a vendor-hosted booking and student-information tool.
-- Payments: a vendor checkout. The center does not store card data.
-- Website: vendor-hosted, treated as an asset the director must inventory and patch by asking the vendor.
-- Backups: the cloud vendors’ retention is not a backup plan. The profile should later name one offline or immutable copy of the files the center cannot afford to lose. This is the lesson from the KNP Logistics failure in the presentation: insurance on paper did not replace multi-factor authentication and a backup that ransomware could not encrypt.
+- Shared files: OneDrive and one SharePoint library. Public links are off unless Maria or Kevin turns one on for a named file.
+- Scheduling and student records: a vendor-hosted booking tool.
+- Payments: a vendor checkout.
+- Website: vendor-hosted. Kevin is the owner. Patching means asking the vendor and recording the answer.
+- Backups: once a week, Kevin copies student records and shared files to an offline or immutable store. Once a quarter, Maria and Kevin restore a file from that copy and write down that it worked. Vendor retention is not this backup.
 
-**Lab stack (separate from the business above):**
+**Agreed with the December 7 research paper and slides.** Payroll is ADP. Approved file storage is OneDrive. Google Drive and Dropbox are not used for business files. Maria Alvarez is the Security Program Manager. Kevin Osei is the IT responder. The policy targets are a 15-minute containment, a 14-day fix for known exploited vulnerabilities, and a restore test every three months. New York General Business Law § 899-aa is cited only in the incident policy, as a class-project summary, not legal advice. Presentation 2 uses the Verizon 2026 DBIR. Those figures are not mixed with the 2025 SMB percentages from the December 1 blueprint.
 
-The SOC lab is a demonstration on an isolated virtual network. It is not the center’s real Microsoft 365 tenant. Tools: VirtualBox, pfSense, Wazuh (free, open source), and the EICAR test file. No live malware. Addresses, host names, and build steps are in `docs/soc-lab-plan.md`.
+**Lab, separate from the business.**
 
-## Habits the program has to change
+The SOC lab is an isolated VirtualBox network. It is not the center’s Microsoft 365 tenant. The build and the three recorded tests are in `docs/soc-lab-plan.md` and `docs/soc-evidence-log.md`.
 
-These are the starting problems, written so the risk assessment can rate them. They are not findings from a real assessment.
+## Starting problems
 
-1. There is no written rule for passwords, multi-factor authentication, or who may be an administrator.
-2. No one reviews logs. A guessed password or a phishing login would not be noticed the day it happened.
-3. Backups have not been restored in a test. A ransomware event could take the only copy of student records.
-4. Staff use email and shared links with parents every day. Phishing is a normal work hazard, not a rare one.
-5. The website and booking tool have no owner and no patch routine.
-6. If something goes wrong, there is no agreed sequence of who to call, what to disconnect, and what to tell parents.
+These come from the database queries and from the lab. Ratings are in `docs/risk-assessment.md`.
 
-## Decisions to freeze
-
-Copy this list into the team chat and replace each bracket before the risk assessment starts.
-
-1. Company name: BrightPath Tutoring, or [other name].
-2. City and operating hours: [ ].
-3. Headcount table above: keep, or change the mix.
-4. Active students: about 180, or [ ].
-5. Cloud suite: Microsoft 365 (proposed) or Google Workspace.
-6. Booking tool name: [vendor name, can be fictional].
-7. Payment vendor: [name]. Confirm the center does not store card numbers.
-8. Backup target: [what is copied, where, and how often].
-9. Account that acts as the only global administrator: the director, with a second break-glass account stored offline.
-
-When those nine lines are filled in, change the status at the top of this file from “Not frozen” to “Frozen on [date]” and stop editing the profile unless the whole team agrees. Later policies should cite this file instead of inventing a second version of the company.
+1. Ethan Brooks is Suspended and still has access to email, files, student records, and scheduling. Multi-factor authentication is off. His desktop, BP-DT-012, is unencrypted Windows 10. The lab guessed his password.
+2. Marcus Johnson has multi-factor authentication off, an unencrypted Windows 10 desktop (BP-DT-008), and Write on student records.
+3. Omar Haddad, a tutor, can read the security logs.
+4. Two assigned desktops still run Windows 10. Support for Windows 10 ended on October 14, 2025.
+5. Nobody was watching logs before this project. The lab showed that a guessed password, a known phishing name, and a test file can be seen within seconds once logging is actually connected.
+6. There was no written sequence for who to call, what to disable, and what to tell parents. The playbook is that sequence.
